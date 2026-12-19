@@ -1,0 +1,17 @@
+/* Astra Elementor Header & Footer - Frontend Styles */
+#aehf-site-header,
+#aehf-site-footer {
+	width: 100%;
+	clear: both;
+	box-sizing: border-box;
+}
+
+#aehf-site-header {
+	position: relative;
+	z-index: 99;
+}
+
+#aehf-site-footer {
+	position: relative;
+	z-index: 10;
+}

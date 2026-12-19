@@ -1,0 +1,38 @@
+/* Astra Elementor Header & Footer - Admin Styles */
+.aehf-badge {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.aehf-badge--header {
+	background-color: #e7f3ff;
+	color: #135e96;
+}
+
+.aehf-badge--footer {
+	background-color: #f3e8ff;
+	color: #6b21a8;
+}
+
+.aehf-badge--unset {
+	background-color: #f0f0f1;
+	color: #646970;
+}
+
+.aehf-badge--active {
+	background-color: #edfaef;
+	color: #007017;
+	border: 1px solid #b8e6bf;
+}
+
+.aehf-muted {
+	color: #8c8f94;
+}
+
+.aehf-metabox-status {
+	margin: 10px 0 4px;
+}

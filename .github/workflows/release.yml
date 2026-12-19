@@ -1,0 +1,52 @@
+name: Build and Release WordPress Plugin
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Extract plugin version & Build ZIP
+        id: build
+        run: |
+          python build.py
+          VERSION=$(python -c "import build; print(build.get_version())")
+          if [ -z "$VERSION" ]; then
+            echo "Error: Could not extract plugin version." >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Built version: $VERSION"
+          ls -lh astra-elementor-hf.zip
+
+      - name: Upload / Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.build.outputs.version }}
+          name: Astra Elementor Header & Footer v${{ steps.build.outputs.version }}
+          files: astra-elementor-hf.zip
+          fail_on_unmatched_files: true
+          make_latest: "true"
+          generate_release_notes: true
